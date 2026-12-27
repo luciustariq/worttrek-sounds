@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"/>
 <meta name="robots" content="noindex"/>
-<meta name="wt-version" content="0.11.0"/>
+<meta name="wt-version" content="0.11.1"/>
 <meta name="wt-voice" content="https://luciustariq.github.io/worttrek-sounds/voice/"/>
 <script>
 // Before first paint: style (Glass / Solid), colour mode, font size, first-visit flag, and pinch-zoom block.
@@ -84,8 +84,8 @@
 :root{--bg:#f0f5fc;--text:#111c2d;--text-dim:#5c6e85;--accent:#2e6fb8;--accent-glow:rgba(46,111,184,0.16)}
 [data-theme="dark"]{color-scheme:dark;--bg:#121316;--text:#eceef2;--text-dim:#a6acb8;--accent:#8ab4f8;--accent-glow:rgba(138,180,248,0.16)}
 [data-theme="paper"]{--bg:#f4ead6;--text:#3a2e20;--text-dim:#6b5842;--accent:#7a4f28;--accent-glow:rgba(122,79,40,0.14)}
-[data-theme="glass"]{--bg:#dfe8ff;--text:#07142b;--text-dim:#26374f;--accent:#2434a8;--accent-glow:rgba(36,52,168,0.14)}
-[data-theme="glass"][data-tone="dark"]{color-scheme:dark;--bg:#0b1120;--text:#f4f7ff;--text-dim:#bac6df;--accent:#9cc3ff;--accent-glow:rgba(156,195,255,0.18)}
+[data-theme="glass"]{--bg:#d9ebff;--text:#07142b;--text-dim:#26374f;--accent:#2434a8;--accent-glow:rgba(36,52,168,0.14)}
+[data-theme="glass"][data-tone="dark"]{color-scheme:dark;--bg:#0a1230;--text:#f4f7ff;--text-dim:#bac6df;--accent:#9cc3ff;--accent-glow:rgba(156,195,255,0.18)}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;-webkit-font-smoothing:antialiased}
 .splash{display:none}
 html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:var(--bg);color:var(--text);overflow:hidden}
@@ -99,12 +99,12 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
 .splash-bar{width:100%;height:6px;border-radius:3px;background:var(--accent-glow);overflow:hidden}
 .splash-fill{width:100%;height:100%;border-radius:3px;background:var(--accent);transform:scaleX(0);transform-origin:left center;transition:transform 240ms ease-out}
 </style>
-<link rel="stylesheet" href="style.css?v=0.11.0"/>
-<script src="i18n.js?v=0.11.0"></script>
-<script src="voice.js?v=0.11.0"></script>
+<link rel="stylesheet" href="style.css?v=0.11.1"/>
+<script src="i18n.js?v=0.11.1"></script>
+<script src="voice.js?v=0.11.1"></script>
 </head>
 <body>
-<!-- The WortTrek mark in one colour (Solid, Eye Care). Glass uses the original glass drawing, see --logo-glass in style.css -->
+<!-- The WortTrek mark in one colour (Solid, Eye Care). Glass uses the same mark cut into a block of glass, see --logo-glass in style.css -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="wt-mark" viewBox="0 0 150 94">
 <path fill="currentColor" d="M1.2 2.4 2.4 1h22.4l1.8 1.4L40.3 62 61 2.4 62.6 1H72v33.6L54.6 88H25.4z"/>
 <path fill="currentColor" fill-rule="evenodd" d="M75.4 1h9.4l1.800 1.400 14.500 46.200-.5 1.700L87 62.400l-1.800-.6-9.800-27.500zM88.400 30l-2.4 6.9-7.3.1 5.8 4.4-2.2 7 6.1-4.2 6.1 4.2-2.2-7 5.8-4.4-7.3-.1z"/>
@@ -216,9 +216,9 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
     <div class="hf-stack" id="hf-stack">
       <section class="hf-box pr-home" id="hf-practice">
         <button class="hf-toggle" id="practice-btn" type="button">
-          <span class="hf-icon" aria-hidden="true"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="hf-icon" id="practice-icon" aria-hidden="true"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
           <span class="pr-home-txt"><span data-i18n="practice">Practice</span><small id="practice-sub"></small></span>
-          <span class="pr-dots" id="practice-dots" aria-hidden="true"></span>
+          <span class="pr-ring pr-mini" id="practice-ring" aria-hidden="true"></span>
           <svg class="pr-go ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </section>
@@ -427,7 +427,7 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
 
   <div class="settings-section">
     <div class="settings-title" data-i18n="contact">Contact &amp; Feedback</div>
-    <a class="contact-link" id="contact-link" href="mailto:residentlobster@gmail.com?subject=WortTrek%20(v0.11.0)%20%E2%80%94%20Feedback%20%2F%20Missing%20word"><svg class="ico ico-mail" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span data-i18n="contact">Contact &amp; Feedback</span></a>
+    <a class="contact-link" id="contact-link" href="mailto:residentlobster@gmail.com?subject=WortTrek%20(v0.11.1)%20%E2%80%94%20Feedback%20%2F%20Missing%20word"><svg class="ico ico-mail" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span data-i18n="contact">Contact &amp; Feedback</span></a>
     <div class="settings-hint" data-i18n="contactHint">Word missing or wrong? Tell us.</div>
   </div>
 
@@ -437,7 +437,7 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
       <span class="logo about-logo" aria-hidden="true"><svg class="logo-mark" focusable="false" aria-hidden="true"><use href="#wt-mark"/></svg></span>
       <div class="about-text">
         WortTrek · 2026<br>
-        <span data-i18n="version">Version</span> <span id="app-version">0.11.0</span> · <span id="word-count">0</span> <span data-i18n="words">words</span> · <span data-i18n="offlineReady">Offline ready</span>
+        <span data-i18n="version">Version</span> <span id="app-version">0.11.1</span> · <span id="word-count">0</span> <span data-i18n="words">words</span> · <span data-i18n="offlineReady">Offline ready</span>
         <div class="about-updated" id="about-updated" hidden><span data-i18n="dataUpdated">Words updated</span> <span id="dataset-updated"></span></div>
       </div>
     </div>
@@ -700,8 +700,8 @@ window.dictionaryProblems = []
   load()
 })()
 </script>
-<script src="app.js?v=0.11.0"></script>
-<script src="install.js?v=0.11.0"></script>
+<script src="app.js?v=0.11.1"></script>
+<script src="install.js?v=0.11.1"></script>
 <script>
 // Offline support & automatic updates (PWA)
 if ("serviceWorker" in navigator) {

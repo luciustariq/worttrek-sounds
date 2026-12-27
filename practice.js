@@ -6,10 +6,10 @@
 window.wtPractice = function (A) {
   "use strict"
   const { t, num, icon, esc, byId, words } = A
-  const ROUND = 10, AGAIN = 21        // a word that "sitzt" is asked again after 21 days
+  const ROUND = 10, AGAIN = A.again        // a word that "sitzt" is asked again after 21 days
   const hub = document.getElementById("pr-hub"), box = document.getElementById("pr-play")
   const title = document.getElementById("play-title"), soundBtn = document.getElementById("play-sound"), fxBtn = document.getElementById("play-fx")
-  const GAMES = [["ddd", "Der · Die · Das", "gDdd", "tag"], ["match", "Wort-Match", "gMatch", "shuffle"], ["luecke", "Lückentext", "gGap", "gap"], ["satz", "Satz bauen", "gSatz", "order"], ["bau", "Wort-Bau", "gBau", "puzzle"]]
+  const GAMES = A.games
   const NEEDS = { luecke: 1, satz: 1, bau: 1 }          // these need data/spiele.json
   const ART = ["der", "die", "das"], CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"]
   const LEVELS = ["A1–A2", "A1", "A2", "B1", "B2", "C1", "C2"]
@@ -161,7 +161,7 @@ window.wtPractice = function (A) {
     const old = g.miss.concat(g.due), cap = g.fresh.length >= 3 ? n - 3 : n       // always a few new words, if there are any
     return old.slice(0, cap).concat(g.fresh, old.slice(cap), g.rest).slice(0, n)
   }
-  const isDue = r => { const today = A.day(); return !!r[2] || (r[0] < 3 ? r[1] < today : today - r[1] >= AGAIN) }
+  const isDue = A.due
   const dueOf = game => { const rec = store.get().w[game] || {}, ok = eligible(game); return Object.keys(rec).filter(id => ok.has(id) && isDue(rec[id])).map(id => byId.get(id)) }
   const hardWords = () => { const h = store.get().hard; return Object.keys(h).filter(id => byId.has(id)).sort((a, b) => h[b] - h[a]).slice(0, 10).map(id => byId.get(id)) }
   function pickRound(game, only) {

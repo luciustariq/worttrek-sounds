@@ -2,7 +2,7 @@
 // index.html, app.js and style.css must come from the same release. If an old index.html (or a stale
 // cache) is paired with this app.js, the page would be half-built. Detect it, clear the caches and reload
 // once; if the stale file is still served (e.g. index.html was not replaced on the server), say so.
-const APP_VERSION = "0.11.0"
+const APP_VERSION = "0.11.1"
 const REQUIRED_IDS = ["hf-stack", "browse-btn", "page-browse", "page-recent", "page-saved", "detail-settings-btn", "settings-panel", "home-cat", "cat-levels", "style-seg", "page-practice", "page-play", "voice-box", "browse-tools", "detail-search-btn"]
 function versionMismatch() {
   const m = document.querySelector('meta[name="wt-version"]')
@@ -385,10 +385,40 @@ function practiceWeek() {
   const days = [0, 1, 2, 3, 4, 5, 6].map(i => set.has(monday + i))
   return { days, today: index, count: days.filter(Boolean).length }
 }
+// 0.11.1: the button is live. "Practice" stays; the line under it (and the icon) goes through this week, the words that
+// are ready to repeat and the five games with the last result. The ring always shows the week.
+const PR_GAMES = [["ddd", "Der · Die · Das", "gDdd", "tag"], ["match", "Wort-Match", "gMatch", "shuffle"], ["luecke", "Lückentext", "gGap", "gap"], ["satz", "Satz bauen", "gSatz", "order"], ["bau", "Wort-Bau", "gBau", "puzzle"]]
+const PR_AGAIN = 21        // a word that "sitzt" is asked again after 21 days
+const practiceDue = r => { const today = dayNumber(); return !!r[2] || (r[0] < 3 ? r[1] < today : today - r[1] >= PR_AGAIN) }
+const prBtn = document.getElementById("practice-btn"), prSub = document.getElementById("practice-sub"), prIcon = document.getElementById("practice-icon")
+let prLines = [], prAt = 0, prTimer = 0
 function renderPracticeBox() {
-  const w = practiceWeek(), goal = practiceStore.get().goal
-  document.getElementById("practice-sub").textContent = w.count >= goal ? t("goalDone") : `${w.count} / ${goal} ${t("goalDays")}`
-  document.getElementById("practice-dots").innerHTML = Array.from({ length: goal }, (_, i) => `<i${i < w.count ? ' class="on"' : ""}></i>`).join("")
+  const s = practiceStore.get(), w = practiceWeek(), goal = s.goal, due = new Set()
+  PR_GAMES.forEach(g => Object.keys(s.w[g[0]] || {}).forEach(id => { if (byId.has(id) && practiceDue(s.w[g[0]][id])) due.add(id) }))
+  const week = w.count >= goal ? t("goalDone") : `${w.count} / ${goal} ${t("goalDays")}`
+  prLines = [["target", escHtml(week)]]
+  if (due.size) prLines.push(["repeat", escHtml(t("dueShort", { n: num(due.size) }))])
+  PR_GAMES.forEach(g => { const r = s.res[g[0]]; prLines.push([g[3], `<b lang="de">${g[1]}</b>${r ? ` <span>${r.last[0]}/${r.last[1]}</span>` : ""}`]) })
+  prBtn.setAttribute("aria-label", `${t("practice")}. ${week}`)       // a screen reader hears one calm sentence
+  const len = 2 * Math.PI * 44
+  document.getElementById("practice-ring").innerHTML = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/>${w.count ? `<circle class="on" cx="50" cy="50" r="44" style="--c:${len.toFixed(1)};--o:${(len * (1 - Math.min(1, w.count / goal))).toFixed(1)}"/>` : ""}</svg><span><b>${w.count}</b><small>/${goal}</small></span>`
+  prAt = 0
+  showPracticeLine(false)
+}
+function showPracticeLine(move) {
+  const [ico, html] = prLines[prAt]
+  prSub.innerHTML = `<span class="pr-live${move ? " in" : ""}">${html}</span>`
+  prIcon.innerHTML = `<span class="pr-live${move ? " in" : ""}">${icon(ico, 19)}</span>`
+}
+// runs only while Home is really seen, and never with "reduce motion"
+const practiceLive = () => currentPage === "home" && document.visibilityState === "visible" && !pageHome.classList.contains("search-focused") && !(reduceMotionMQ && reduceMotionMQ.matches)
+function startPracticeLive() {
+  if (prTimer) return
+  prTimer = setInterval(() => {
+    if (!prLines.length || !practiceLive()) return
+    prAt = (prAt + 1) % prLines.length
+    showPracticeLine(true)
+  }, 2800)
 }
 // Words opened two or more times. The same word within 5 minutes counts once.
 function getLookups() {
@@ -416,7 +446,7 @@ function openPractice() {
     document.head.appendChild(s)
   }).then(() => {
     practice = window.wtPractice({
-      t, num, icon, esc: escHtml, byId, words: dictionary, store: practiceStore, goal: () => practiceStore.get().goal, goalChanged: renderPracticeBox, week: practiceWeek,
+      games: PR_GAMES, due: practiceDue, again: PR_AGAIN, t, num, icon, esc: escHtml, byId, words: dictionary, store: practiceStore, goal: () => practiceStore.get().goal, goalChanged: renderPracticeBox, week: practiceWeek,
       still: () => !!(reduceMotionMQ && reduceMotionMQ.matches),
       day: dayNumber, toast: showToast, open: openPage, back: goBack, openWord: w => openDetail(w), page: () => currentPage,
       say: (w, wait) => sayWord(w, null, wait), hush() { sayStamp++; window.wtVoice.stop() },
@@ -435,7 +465,8 @@ function openPractice() {
     document.getElementById("pr-retry").addEventListener("click", openPractice)
   })
 }
-document.getElementById("practice-btn").addEventListener("click", () => openPage("practice"))
+prBtn.addEventListener("click", () => openPage("practice"))
+startPracticeLive()
 
 // ===== WORD OF THE DAY =====
 let wotdWord = null

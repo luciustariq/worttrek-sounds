@@ -207,6 +207,7 @@
     gBau: ["Build the long word", "စကားလုံးရှည်ကို တည်ဆောက်ပါ", "Bau das lange Wort"],
     srcDue: ["Ready to repeat", "ပြန်လေ့ကျင့်ရန်", "Zum Wiederholen"],
     dueOne: ["1 word is ready to repeat", "ပြန်လေ့ကျင့်ရန် စကားလုံး 1 လုံး ရှိသည်", "1 Wort ist zum Wiederholen dran"],
+    dueShort: ["{n} to repeat", "ပြန်လေ့ကျင့်ရန် {n} လုံး", "{n} zum Wiederholen"],
     dueMany: ["{n} words are ready to repeat", "ပြန်လေ့ကျင့်ရန် စကားလုံး {n} လုံး ရှိသည်", "{n} Wörter sind zum Wiederholen dran"],
     tabStats: ["Progress", "တိုးတက်မှု", "Fortschritt"],
     goalSet: ["Goal", "ပန်းတိုင်", "Ziel"],

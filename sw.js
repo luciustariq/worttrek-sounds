@@ -1,6 +1,6 @@
-// WortTrek service worker — offline support & automatic updates (v0.11.0).
+// WortTrek service worker — offline support & automatic updates (v0.11.1).
 // Every release has its own cache, so files of two versions never mix.
-const VERSION = "0.11.0"
+const VERSION = "0.11.1"
 const CACHE = "worttrek-v" + VERSION
 
 const APP_FILES = [
