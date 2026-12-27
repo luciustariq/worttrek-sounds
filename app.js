@@ -2,8 +2,8 @@
 // index.html, app.js and style.css must come from the same release. If an old index.html (or a stale
 // cache) is paired with this app.js, the page would be half-built. Detect it, clear the caches and reload
 // once; if the stale file is still served (e.g. index.html was not replaced on the server), say so.
-const APP_VERSION = "0.10.0"
-const REQUIRED_IDS = ["hf-stack", "browse-btn", "page-browse", "page-recent", "page-saved", "detail-settings-btn", "settings-panel", "home-cat", "cat-levels", "style-seg", "page-practice", "page-play", "voice-box"]
+const APP_VERSION = "0.11.0"
+const REQUIRED_IDS = ["hf-stack", "browse-btn", "page-browse", "page-recent", "page-saved", "detail-settings-btn", "settings-panel", "home-cat", "cat-levels", "style-seg", "page-practice", "page-play", "voice-box", "browse-tools", "detail-search-btn"]
 function versionMismatch() {
   const m = document.querySelector('meta[name="wt-version"]')
   return !m || m.content !== APP_VERSION || typeof window.wtT !== "function" || !window.wtVoice || REQUIRED_IDS.some(id => !document.getElementById(id))
@@ -79,7 +79,7 @@ const t = window.wtT, num = window.wtNum        // interface texts and numbers i
 // ===== ICONS =====
 // One inline line-icon set for the whole UI (Lucide-style paths, ISC licence, see icons/LICENSE-Lucide.txt).
 // Same stroke width (2), round caps, currentColor; no emoji, no CDN.
-const ICON_PATHS = {"target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "tag": "<path d=\"M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.200a2 2 0 0 0 .6 1.400l8.700 8.700a2.400 2.400 0 0 0 3.400 0l6.600-6.600a2.400 2.400 0 0 0 0-3.400z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1\"/>", "volume-off": "<path d=\"M11 5 6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4z\"/><path d=\"m22 9-6 6\"/><path d=\"m16 9 6 6\"/>", "eye": "<path d=\"M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "eye-off": "<path d=\"M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m3 3 18 18\"/>", "book": "<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"M8 7h6\"/><path d=\"M8 11h6\"/>", "shuffle": "<path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 6h1.9c1.5 0 2.9.9 3.6 2.2\"/><path d=\"M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8\"/><path d=\"m18 14 4 4-4 4\"/>", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>", "volume": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>", "share": "<path d=\"M12 2v13\"/><path d=\"m16 6-4-4-4 4\"/><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/>", "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "back": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>"}
+const ICON_PATHS = {"target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "tag": "<path d=\"M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.200a2 2 0 0 0 .6 1.400l8.700 8.700a2.400 2.400 0 0 0 3.400 0l6.600-6.600a2.400 2.400 0 0 0 0-3.400z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1\"/>", "volume-off": "<path d=\"M11 5 6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4z\"/><path d=\"m22 9-6 6\"/><path d=\"m16 9 6 6\"/>", "eye": "<path d=\"M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "eye-off": "<path d=\"M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m3 3 18 18\"/>", "book": "<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"M8 7h6\"/><path d=\"M8 11h6\"/>", "shuffle": "<path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 6h1.9c1.5 0 2.9.9 3.6 2.2\"/><path d=\"M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8\"/><path d=\"m18 14 4 4-4 4\"/>", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>", "volume": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>", "share": "<path d=\"M12 2v13\"/><path d=\"m16 6-4-4-4 4\"/><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/>", "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "back": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "gap": "<path d=\"M5 4h1a3 3 0 0 1 3 3 3 3 0 0 1 3-3h1\"/><path d=\"M13 20h-1a3 3 0 0 1-3-3 3 3 0 0 1-3 3H5\"/><path d=\"M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1\"/><path d=\"M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7\"/><path d=\"M9 7v10\"/>", "order": "<path d=\"M10 12h11\"/><path d=\"M10 18h11\"/><path d=\"M10 6h11\"/><path d=\"M4 10h2\"/><path d=\"M4 6h1v4\"/><path d=\"M6 18H4c0-1 2-2 2-3s-1-1.5-2-1\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "bell-off": "<path d=\"M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5\"/><path d=\"M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/><path d=\"m2 2 20 20\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\"/>"}
 function icon(name, size = 18, cls = "", fill = false) {
   return '<svg class="ico ico-' + name + (cls ? " " + cls : "") + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="' + (fill ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICON_PATHS[name] || "") + '</svg>'
 }
@@ -350,13 +350,12 @@ document.querySelectorAll(".list-clear").forEach(btn => btn.addEventListener("cl
   showToast(t(key === "recent" ? "recentCleared" : "savedCleared"))
 }))
 
-// ===== PRACTICE (0.10.0) =====
+// ===== PRACTICE (0.11.0) =====
 // Home only knows the weekly goal. The page itself (practice.js) is loaded when it is opened for the first time.
-const PRACTICE_GOAL = 4
 const dayNumber = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000)   // local calendar day
 function cleanPractice(raw) {
   const o = raw && typeof raw === "object" ? raw : {}, w = {}
-  ;["ddd", "match"].concat(Object.keys(o.w && typeof o.w === "object" ? o.w : {})).forEach(g => {
+  ;["ddd", "match", "luecke", "satz", "bau"].concat(Object.keys(o.w && typeof o.w === "object" ? o.w : {})).forEach(g => {
     w[g] = {}
     const src = o.w && o.w[g]
     if (src && typeof src === "object") Object.keys(src).forEach(id => {
@@ -364,8 +363,14 @@ function cleanPractice(raw) {
       if (Array.isArray(r) && r.length >= 3 && r.every(Number.isFinite)) w[g][id] = [Math.max(0, Math.min(3, r[0] | 0)), r[1] | 0, r[2] ? 1 : 0]
     })
   })
-  const days = Array.isArray(o.days) ? [...new Set(o.days.filter(Number.isInteger))].sort((a, b) => a - b).slice(-120) : []
-  return { v: 1, w, days, last: o.last && typeof o.last === "object" ? o.last : {}, sound: o.sound !== false, hide: !!o.hide }
+  const days = Array.isArray(o.days) ? [...new Set(o.days.filter(Number.isInteger))].sort((a, b) => a - b).slice(-400) : []
+  const obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, two = r => Array.isArray(r) && r.length === 2 && r.every(Number.isFinite) && r[1] > 0
+  const hard = {}, art = {}, res = {}
+  Object.keys(obj(o.hard)).forEach(id => { const n = o.hard[id] | 0; if (n > 0) hard[id] = Math.min(99, n) })                                      // how often a word was missed
+  ;["der", "die", "das"].forEach(a => { const r = obj(o.art)[a]; art[a] = Array.isArray(r) && r.length === 3 ? r.map(n => Math.max(0, n | 0)) : [0, 0, 0] })   // right article → what was picked (der, die, das)
+  Object.keys(obj(o.res)).forEach(g => { const r = obj(o.res[g]); if (two(r.last) && two(r.best)) res[g] = { last: r.last, best: r.best } })
+  const goal = Number.isInteger(o.goal) && o.goal >= 2 && o.goal <= 7 ? o.goal : 4
+  return { v: 1, w, days, last: obj(o.last), sound: o.sound !== false, fx: o.fx !== false, hide: !!o.hide, goal, hard, art, res }
 }
 let practiceData = null
 const practiceStore = {
@@ -381,9 +386,9 @@ function practiceWeek() {
   return { days, today: index, count: days.filter(Boolean).length }
 }
 function renderPracticeBox() {
-  const w = practiceWeek()
-  document.getElementById("practice-sub").textContent = w.count >= PRACTICE_GOAL ? t("goalDone") : `${w.count} / ${PRACTICE_GOAL} ${t("goalDays")}`
-  document.getElementById("practice-dots").innerHTML = [0, 1, 2, 3].map(i => `<i${i < w.count ? ' class="on"' : ""}></i>`).join("")
+  const w = practiceWeek(), goal = practiceStore.get().goal
+  document.getElementById("practice-sub").textContent = w.count >= goal ? t("goalDone") : `${w.count} / ${goal} ${t("goalDays")}`
+  document.getElementById("practice-dots").innerHTML = Array.from({ length: goal }, (_, i) => `<i${i < w.count ? ' class="on"' : ""}></i>`).join("")
 }
 // Words opened two or more times. The same word within 5 minutes counts once.
 function getLookups() {
@@ -411,9 +416,10 @@ function openPractice() {
     document.head.appendChild(s)
   }).then(() => {
     practice = window.wtPractice({
-      t, num, icon, esc: escHtml, byId, words: dictionary, store: practiceStore, goal: PRACTICE_GOAL, week: practiceWeek,
+      t, num, icon, esc: escHtml, byId, words: dictionary, store: practiceStore, goal: () => practiceStore.get().goal, goalChanged: renderPracticeBox, week: practiceWeek,
+      still: () => !!(reduceMotionMQ && reduceMotionMQ.matches),
       day: dayNumber, toast: showToast, open: openPage, back: goBack, openWord: w => openDetail(w), page: () => currentPage,
-      say: w => sayWord(w), hush: () => window.wtVoice.stop(),
+      say: (w, wait) => sayWord(w, null, wait), hush() { sayStamp++; window.wtVoice.stop() },
       lookedUp: lookedUpAgain, saved: () => getFavourites().map(w => byId.get(w.id)).filter(Boolean), recent: () => getHistory().map(w => byId.get(w.id)).filter(Boolean),
       categories: () => categories ? Promise.resolve(categories) : loadCategories().then(() => categories),
       finishDay() {
@@ -1039,10 +1045,26 @@ function staggerResults() {
 }
 
 // Rows in pages of PAGE_SIZE with a "Show more" button (search results, browse, recent, saved)
-function renderRowsInto(container, rows) {
-  let shown = 0
+// "from": start in the middle of the list (A–Z jump); the words before it come with "Show earlier words"
+function renderRowsInto(container, rows, from = 0) {
+  let shown = from, first = from
   const more = document.createElement("button")
   more.className = "show-more-btn"
+  if (first > 0) {
+    const early = document.createElement("button")
+    early.className = "show-more-btn show-earlier"
+    early.textContent = t("showEarlier")
+    early.addEventListener("click", (e) => {
+      e.stopPropagation()
+      const page = container.closest(".page"), before = page.scrollHeight, y = page.scrollTop, next = early.nextSibling
+      const start = Math.max(0, first - PAGE_SIZE)
+      rows.slice(start, first).forEach(r => container.insertBefore(buildRow(r), next))
+      first = start
+      if (!first) early.remove()
+      page.scrollTop = y + page.scrollHeight - before        // the words on the screen stay where they are
+    })
+    container.appendChild(early)
+  }
   function addChunk() {
     rows.slice(shown, shown + PAGE_SIZE).forEach(r => container.insertBefore(buildRow(r), more.parentNode ? more : null))
     shown = Math.min(rows.length, shown + PAGE_SIZE)
@@ -1394,17 +1416,18 @@ function speakWord(text) {
 }
 
 // 0.10.0: the natural voice (voice.js); if there is no sound for this word right now, the phone's own voice speaks
-let phoneVoiceReady = false
-function sayWord(word, btn) {
+let phoneVoiceReady = false, sayStamp = 0
+function sayWord(word, btn, wait = 0) {               // wait: a tone is playing, the voice starts after it
+  const my = ++sayStamp, from = Date.now() + wait
   if (btn) { btn.classList.add("speaking"); setTimeout(() => btn.classList.remove("speaking"), 1200) }
   const text = (word.article ? word.article + " " : "") + word.german
-  const said = window.wtVoice.speak(word, getSpeechRate() / 0.9)
+  const said = window.wtVoice.speak(word, getSpeechRate() / 0.9, 0, wait)
   // iPhones let the phone's voice speak later only if a tap has started it once: start it silently here
   if (!phoneVoiceReady && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && window.speechSynthesis && window.SpeechSynthesisUtterance) {
     phoneVoiceReady = true
     try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u) } catch (e) {}
   }
-  return said.then(ok => { if (!ok) speakWord(text) })
+  return said.then(ok => { if (!ok) setTimeout(() => { if (my === sayStamp) speakWord(text) }, Math.max(0, from - Date.now())) })
 }
 
 // ===== SHARE =====
@@ -1582,7 +1605,8 @@ function nounLine(word) {
 // Opening a word or a list page pushes a history entry, so the phone / browser Back button, the ← buttons
 // and swipe-back all go through history.back(). Deep links work on a cold start.
 const ROUTE_PREFIX = "#/w/"
-const PAGE_ROUTES = { "#/recent": "recent", "#/saved": "saved", "#/browse": "browse", "#/categories": "categories", "#/practice": "practice", "#/practice/round": "play" }
+const BROWSE_PICK = "#/browse/filter"      // the filter page of the word list
+const PAGE_ROUTES = { "#/recent": "recent", "#/saved": "saved", "#/browse": "browse", [BROWSE_PICK]: "browse", "#/categories": "categories", "#/practice": "practice", "#/practice/round": "play" }
 const CAT_PREFIX = "#/c/"      // #/c/<collection id>
 const pageEls = {
   home, detail,
@@ -1640,7 +1664,7 @@ function showSubpage(name) {
   showPage(name)
   if (name === "practice") openPractice()
   if (name === "recent" || name === "saved") renderListPage(name)
-  if (name === "browse") updateBrowseUI()
+  if (name === "browse") syncBrowse()
   if (name === "categories") renderCategories()
   if (name === "category") renderCategory()
 }
@@ -1668,6 +1692,7 @@ function route() {
 window.addEventListener("popstate", e => {
   if (ignorePop > 0) { ignorePop--; return }
   if (sheetEntry) { sheetEntry = false; closeFilterSheet(); closeReport(); closeSettings(); return }
+  if (e.state && typeof e.state.q === "string" && e.state.q !== input.value) setSearchText(e.state.q)
   skipSlide = !!e.hasUAVisualTransition
   try { route() } finally { skipSlide = false }
 })
@@ -2116,6 +2141,21 @@ async function copyHeadword(word, btn) {
 
 // ===== BACK BUTTONS =====
 backBtn.addEventListener("click", goBack)
+// 0.11.0: search the next word from the word page. A new history entry, so Back returns to this word, and one step
+// further back the earlier search is still there. The box is focused inside the tap, otherwise iOS keeps its keyboard shut.
+document.getElementById("detail-search-btn").addEventListener("click", () => {
+  history.replaceState(Object.assign({}, history.state, { q: input.value }), "", location.hash)
+  history.pushState({ wt: "search" }, "", location.pathname + location.search)
+  setSearchText("")
+  skipSlide = true
+  try { showHome() } finally { skipSlide = false }
+  input.focus({ preventScroll: true })
+})
+function setSearchText(q) {
+  input.value = q
+  clearBtn.classList.toggle("visible", q.trim().length > 0)
+  if (q.trim() || filtersActive()) triggerSearch(); else results.innerHTML = ""
+}
 document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", goBack))
 
 // ===== HOME: SEE ALL WORDS (browse) =====
@@ -2237,10 +2277,10 @@ applyRate(localStorage.getItem("wt_speech_rate") || "0.9")
 document.querySelectorAll(".rate-btn").forEach(btn => btn.addEventListener("click", () => applyRate(btn.dataset.rate)))
 
 // ===== BROWSE PAGE (See all words) =====
-// Same rule as the Filters sheet and the categories: nothing picked = all words; tap a pill again to take it off.
-// "Show" lists the words. The page starts fresh every time it is opened from home, so there is nothing
-// to undo when you go back.
-const browse = { levels: new Set(), types: new Set(), shown: false }
+// 0.11.0: "See all words" opens the list at once. "Change" opens the filter page (#/browse/filter) with the levels and
+// word types; nothing picked = all words. "Show" puts the choice to work, Back leaves everything as it was.
+// The search box above the list stays in view and looks only inside the chosen level and word type.
+const browse = { levels: new Set(), types: new Set(), q: "", drawn: false, keep: null, apply: false, letters: new Map(), rows: [] }
 const browsePage    = pageEls.browse
 const browsePick    = document.getElementById("browse-pick")
 const browseLevels  = document.getElementById("browse-levels")
@@ -2249,21 +2289,27 @@ const browseShow    = document.getElementById("browse-show")
 const browseSummary = document.getElementById("browse-summary")
 const browseSummaryText = document.getElementById("browse-summary-text")
 const browseResults = document.getElementById("browse-results")
-let browseLevelVals = [], browseTypeVals = []
+const browseTools   = document.getElementById("browse-tools")
+const browseInput   = document.getElementById("browse-input")
+const browseClear   = document.getElementById("browse-clear")
+const browseAz      = document.getElementById("browse-az")
+const browseLetters = document.getElementById("browse-letters")
+const AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")
+let browseSorted = null, browseTimer = null
 
 function buildBrowseChips() {
   const lc = {}, tc = {}
   searchIndex.forEach(e => { lc[e.word.cefr] = (lc[e.word.cefr] || 0) + 1; tc[e.group] = (tc[e.group] || 0) + 1 })
   const chip = (kind, val, label) =>
     `<button type="button" class="filter-chip browse-chip" data-kind="${kind}" data-val="${val}" aria-pressed="false">${label}</button>`
-  browseLevelVals = LEVELS.filter(l => lc[l])
-  browseTypeVals = TYPE_GROUPS.filter(g => tc[g])
-  browseLevels.innerHTML = browseLevelVals.map(l => chip("level", l, l)).join("")
-  browseTypes.innerHTML = browseTypeVals.map(g => chip("type", g, typeLabel(g))).join("")
+  browseLevels.innerHTML = LEVELS.filter(l => lc[l]).map(l => chip("level", l, l)).join("")
+  browseTypes.innerHTML = TYPE_GROUPS.filter(g => tc[g]).map(g => chip("type", g, typeLabel(g))).join("")
 }
 function browseMatches() {
-  return searchIndex.filter(e => passesFilters(e, browse))
+  if (!browseSorted) { const order = new Intl.Collator("de").compare; browseSorted = searchIndex.slice().sort((x, y) => order(x.fg, y.fg)) }
+  return browseSorted.filter(e => passesFilters(e, browse))
 }
+const browsePicking = () => location.hash === BROWSE_PICK
 function updateBrowseUI() {
   browsePage.querySelectorAll(".browse-chip").forEach(c => {
     const set = c.dataset.kind === "level" ? browse.levels : browse.types
@@ -2271,35 +2317,79 @@ function updateBrowseUI() {
     c.classList.toggle("active", on)
     c.setAttribute("aria-pressed", on ? "true" : "false")
   })
+  if (!browsePicking()) return
   const n = browseMatches().length, fmt = num(n)
   const all = browse.levels.size + browse.types.size === 0
   browseShow.disabled = n === 0
   browseShow.textContent = n === 0 ? t("noWordsMatch") : all ? t("showAllWords", { n: fmt }) : n === 1 ? t("showOneWord") : t("showWords", { n: fmt })
-  applyBrowseView()
-}
-function applyBrowseView() {
-  browsePick.hidden = browse.shown
-  browseSummary.hidden = !browse.shown
-  browseResults.hidden = !browse.shown
 }
 function browseLabel() {
   const lv = browse.levels.size ? LEVELS.filter(l => browse.levels.has(l)).join(", ") : t("allLevels")
   const ty = browse.types.size ? TYPE_GROUPS.filter(g => browse.types.has(g)).map(typeLabel).join(", ") : t("allTypes")
   return lv + " · " + ty
 }
+const letterOf = e => { const c = (e.fg[0] || "").toUpperCase(); return c >= "A" && c <= "Z" ? c : "" }
+// The rows of the list: every word under its letter, or the best matches first while searching
+function browseRows() {
+  const found = browseMatches(), raw = browse.q.trim(), q = raw.toLowerCase(), f = fold(q)
+  browse.letters = new Map()
+  if (q) {
+    const forms = new Map((inflectedMap.get(q) || inflectedFoldMap.get(f) || []).map(m => [m.word.id, `${raw} → ${hintText(m.label)}`]))
+    const scored = []
+    found.forEach((e, i) => { let s = scoreEntry(e, q, f); if (forms.has(e.word.id)) s = Math.max(s, 91); if (s > 0) scored.push({ e, s, i }) })
+    scored.sort((x, y) => y.s - x.s || x.i - y.i)
+    return { count: scored.length, rows: scored.map(x => ({ word: x.e.word, hint: scoreEntry(x.e, q, f) >= 80 ? "" : forms.get(x.e.word.id) || "" })) }
+  }
+  const rows = []
+  let at = null
+  found.forEach(e => {
+    const l = letterOf(e)
+    if (l !== at) { at = l; if (l && !browse.letters.has(l)) { browse.letters.set(l, rows.length); rows.push({ divider: l }) } }
+    rows.push({ word: e.word })
+  })
+  return { count: found.length, rows }
+}
+function closeLetters() { browseLetters.hidden = true; browseAz.setAttribute("aria-expanded", "false") }
 function showBrowseResults() {
-  const words = browseMatches().sort((x, y) => x.fg.localeCompare(y.fg, "de")).map(e => e.word)
-  browse.shown = true
-  browseSummaryText.textContent = browseLabel() + " — " + wordsLabel(words.length)
-  browseResults.innerHTML = ""
-  renderRowsInto(browseResults, words.map(word => ({ word })))
-  applyBrowseView()
+  const r = browseRows()
+  browse.rows = r.rows
+  browse.drawn = true
+  browseSummaryText.textContent = browseLabel() + " — " + wordsLabel(r.count)
+  closeLetters()
+  browseAz.disabled = browse.letters.size < 2
+  browseClear.classList.toggle("visible", browse.q.trim().length > 0)
+  browseResults.innerHTML = r.count ? "" : `<div class="empty-state"><div class="empty-icon" aria-hidden="true">${icon("search", 34)}</div><div class="empty-title">${browse.q.trim() ? escHtml(t("noResultsFor", { q: browse.q.trim() })) : t("noWordsMatch")}</div></div>`
+  if (r.count) renderRowsInto(browseResults, r.rows)
   browsePage.scrollTop = 0
 }
-function resetBrowse() {
-  browse.levels.clear(); browse.types.clear(); browse.shown = false
+function jumpToLetter(l) {
+  const at = browse.letters.get(l)
+  closeLetters()
+  if (at === undefined) return
   browseResults.innerHTML = ""
+  renderRowsInto(browseResults, browse.rows, at)
+  const head = browseResults.querySelector(".result-divider")
+  for (let i = 0; i < 2; i++) browsePage.scrollTop += head.getBoundingClientRect().top - browseTools.getBoundingClientRect().bottom + 10   // twice: the box moves until it sticks
+}
+// Which of the two views belongs to the address: the list, or the filter page
+function syncBrowse() {
+  const pick = browsePicking(), keep = browse.keep
+  let y = null
+  if (!pick && keep) {
+    if (browse.apply) browse.drawn = false                       // "Show": new choice
+    else { browse.levels = keep.levels; browse.types = keep.types; y = keep.y }
+    browse.keep = null
+  }
+  browse.apply = false
   updateBrowseUI()
+  browsePick.hidden = !pick
+  browseSummary.hidden = browseTools.hidden = browseResults.hidden = pick
+  if (!pick && !browse.drawn) showBrowseResults()
+  else if (y !== null) browsePage.scrollTop = y
+}
+function resetBrowse() {
+  browse.levels.clear(); browse.types.clear(); browse.q = browseInput.value = ""; browse.drawn = false; browse.keep = null
+  browseResults.innerHTML = ""
 }
 function openBrowse() {
   resetBrowse()
@@ -2313,12 +2403,32 @@ browsePick.addEventListener("click", (e) => {
   if (set.has(c.dataset.val)) set.delete(c.dataset.val); else set.add(c.dataset.val)
   updateBrowseUI()
 })
-browseShow.addEventListener("click", showBrowseResults)
+browseShow.addEventListener("click", () => { browse.apply = true; history.back() })          // popstate → syncBrowse()
 document.getElementById("browse-change").addEventListener("click", () => {
-  browse.shown = false
-  updateBrowseUI()
+  browse.keep = { levels: new Set(browse.levels), types: new Set(browse.types), y: browsePage.scrollTop }
+  closeLetters()
+  history.pushState({ wt: "browse-pick" }, "", BROWSE_PICK)
+  syncBrowse()
   browsePage.scrollTop = 0
 })
+browseInput.addEventListener("input", () => {
+  browse.q = browseInput.value
+  browseClear.classList.toggle("visible", browse.q.trim().length > 0)
+  clearTimeout(browseTimer)
+  browseTimer = setTimeout(showBrowseResults, browse.q.trim() ? 130 : 0)
+})
+browseInput.addEventListener("focus", closeLetters)
+browseInput.addEventListener("keydown", e => { if (e.key === "Enter") browseInput.blur() })
+browseClear.addEventListener("click", () => { browseInput.value = browse.q = ""; showBrowseResults(); browseInput.focus({ preventScroll: true }) })
+browseAz.addEventListener("click", () => {
+  if (!browseLetters.hidden) { closeLetters(); return }
+  browseInput.blur()
+  browseLetters.innerHTML = AZ.map(l => `<button type="button" data-letter="${l}" lang="de"${browse.letters.has(l) ? "" : " disabled"}>${l}</button>`).join("")
+  browseLetters.hidden = false
+  browseAz.setAttribute("aria-expanded", "true")
+})
+browseLetters.addEventListener("click", e => { const b = e.target.closest("[data-letter]"); if (b) jumpToLetter(b.dataset.letter) })
+browseResults.addEventListener("pointerdown", () => { if (!browseLetters.hidden) closeLetters() })
 resetBrowse()
 
 // ===== CATEGORIES (0.9.3) =====
@@ -2502,7 +2612,7 @@ document.addEventListener("wt-lang", () => {
   renderWotd()
   buildFilterChips(); updateFilterUI()
   buildBrowseChips(); updateBrowseUI()
-  if (browse.shown) showBrowseResults()
+  if (browse.drawn) showBrowseResults()
   const cat = categories && categories.find(x => x.id === catShown)
   if (cat) drawCategory(cat)
   if (currentPage === "recent" || currentPage === "saved") renderListPage(currentPage)
@@ -2617,7 +2727,7 @@ function resolveDirectLookup(rawQ) {
 renderHomeBoxes()
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHome).catch(() => {})
 if (routeWordId() !== null || routePage()) {
-  const h = location.hash
+  const h = location.hash === BROWSE_PICK ? "#/browse" : location.hash
   history.replaceState(null, "", location.pathname + location.search)
   history.pushState({ wt: "detail" }, "", h)
   route()
@@ -2693,8 +2803,12 @@ function mergePractice(parsed) {
       const mine = s.w[g] || (s.w[g] = {})
       Object.keys(inc.w[g]).forEach(id => { const a = inc.w[g][id], b = mine[id]; if (!b || a[1] > b[1] || (a[1] === b[1] && a[0] > b[0])) mine[id] = a })
     })
-    s.days = [...new Set(s.days.concat(inc.days))].sort((a, b) => a - b).slice(-120)
+    if (!s.days.length) s.goal = inc.goal
+    s.days = [...new Set(s.days.concat(inc.days))].sort((a, b) => a - b).slice(-400)
     if (!s.last.game) s.last = inc.last
+    Object.keys(inc.hard).forEach(id => { s.hard[id] = Math.max(s.hard[id] || 0, inc.hard[id]) })
+    Object.keys(inc.art).forEach(a => { s.art[a] = s.art[a].map((n, i) => Math.max(n, inc.art[a][i])) })
+    Object.keys(inc.res).forEach(g => { const a = inc.res[g], b = s.res[g]; if (!b) s.res[g] = a; else if (a.best[0] / a.best[1] > b.best[0] / b.best[1]) b.best = a.best })
     practiceStore.save()
   }
   if (parsed.lookups && typeof parsed.lookups === "object" && !Array.isArray(parsed.lookups)) {

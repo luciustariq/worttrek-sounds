@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>WortTrek Myanmar German Dictionary</title>
-<meta name="description" content="WortTrek — Free offline German–Myanmar dictionary (မြန်မာ-ဂျာမန် အဘိဓာန်) with CEFR A1–C2 levels, verb conjugations, and example sentences."/>
+<title>WortTrek German–Myanmar Dictionary</title>
+<meta name="description" content="WortTrek — Free offline German–Myanmar dictionary (ဂျာမန်-မြန်မာ အဘိဓာန်) with CEFR A1–C2 levels, verb conjugations, and example sentences."/>
 <meta property="og:title" content="WortTrek — German–Myanmar Offline Dictionary"/>
-<meta property="og:description" content="Free offline German–Myanmar dictionary (မြန်မာ-ဂျာမန် အဘိဓာန်) with CEFR A1–C2 levels, full verb forms, inflected lookup, and example sentences."/>
+<meta property="og:description" content="Free offline German–Myanmar dictionary (ဂျာမန်-မြန်မာ အဘိဓာန်) with CEFR A1–C2 levels, full verb forms, inflected lookup, and example sentences."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://mmde.netlify.app/"/>
 <meta property="og:image" content="https://mmde.netlify.app/og-image.png"/>
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="WortTrek — German–Myanmar Offline Dictionary"/>
-<meta name="twitter:description" content="Free offline German–Myanmar dictionary (မြန်မာ-ဂျာမန် အဘိဓာန်) with CEFR A1–C2 levels, full verb forms, and example sentences."/>
+<meta name="twitter:description" content="Free offline German–Myanmar dictionary (ဂျာမန်-မြန်မာ အဘိဓာန်) with CEFR A1–C2 levels, full verb forms, and example sentences."/>
 <meta name="twitter:image" content="https://mmde.netlify.app/og-image.png"/>
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#f0f5fc" media="(prefers-color-scheme: light)"/>
@@ -26,8 +26,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"/>
 <meta name="robots" content="noindex"/>
-<meta name="wt-version" content="0.10.0"/>
-<meta name="wt-voice" content="voice/"/>
+<meta name="wt-version" content="0.11.0"/>
+<meta name="wt-voice" content="https://luciustariq.github.io/worttrek-sounds/voice/"/>
 <script>
 // Before first paint: style (Glass / Solid), colour mode, font size, first-visit flag, and pinch-zoom block.
 ;(function () {
@@ -99,9 +99,9 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
 .splash-bar{width:100%;height:6px;border-radius:3px;background:var(--accent-glow);overflow:hidden}
 .splash-fill{width:100%;height:100%;border-radius:3px;background:var(--accent);transform:scaleX(0);transform-origin:left center;transition:transform 240ms ease-out}
 </style>
-<link rel="stylesheet" href="style.css?v=0.10.0"/>
-<script src="i18n.js?v=0.10.0"></script>
-<script src="voice.js?v=0.10.0"></script>
+<link rel="stylesheet" href="style.css?v=0.11.0"/>
+<script src="i18n.js?v=0.11.0"></script>
+<script src="voice.js?v=0.11.0"></script>
 </head>
 <body>
 <!-- The WortTrek mark in one colour (Solid, Eye Care). Glass uses the original glass drawing, see --logo-glass in style.css -->
@@ -119,7 +119,7 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
   <div class="splash-inner">
     <div class="splash-badge"><span class="logo splash-logo" aria-hidden="true"><svg class="logo-mark" focusable="false" aria-hidden="true"><use href="#wt-mark"/></svg></span></div>
     <div class="splash-name">WortTrek</div>
-    <div class="splash-sub" lang="my">မြန်မာ-ဂျာမန် အဘိဓာန်</div>
+    <div class="splash-sub" id="splash-sub" lang="my">ဂျာမန်-မြန်မာ အဘိဓာန်</div>
     <div class="splash-stage">
       <div class="splash-load" id="splash-load" role="status" aria-live="polite">
         <div class="splash-bar" id="splash-bar" role="progressbar" aria-label="Loading dictionary" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="splash-fill" id="splash-fill"></div></div>
@@ -158,8 +158,7 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
     <div class="home-brand" id="home-brand">
       <span class="logo home-logo" aria-hidden="true"><svg class="logo-mark" focusable="false" aria-hidden="true"><use href="#wt-mark"/></svg></span>
       <span class="home-wordtrek">WortTrek</span>
-      <span class="home-tagline">Deutsch — Myanmar Dictionary</span>
-      <span class="home-myanmar">မြန်မာ-ဂျာမန် အဘိဓာန်</span>
+      <span class="home-tagline" data-i18n="tagline">German-Myanmar Dictionary</span>
     </div>
 
     <!-- Floating chrome in search mode: compact bar + search box + filter row -->
@@ -262,6 +261,7 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
   <div class="topbar">
     <button id="back-btn" class="back-btn" type="button" aria-label="Back" data-i18n-aria="back"><svg class="ico ico-back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
     <span class="topbar-title" id="topbar-title"></span>
+    <button id="detail-search-btn" class="topbar-btn" type="button" aria-label="Search" data-i18n-aria="search"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9"/></svg></button>
     <button id="detail-settings-btn" class="topbar-btn" type="button" aria-label="Settings" data-i18n-aria="settings" aria-controls="settings-panel"><svg class="ico ico-settings" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
   <div class="detail-card" id="detail-card"></div>
@@ -302,12 +302,20 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
       <div class="filter-row" id="browse-types" role="group" aria-labelledby="browse-type-label"></div>
     </div>
     <div class="browse-foot">
-      <button class="sheet-apply" id="browse-show" type="button">Show words</button>
+      <button class="sheet-apply" id="browse-show" type="button"></button>
     </div>
   </div>
   <div class="browse-summary" id="browse-summary" hidden>
     <span class="browse-summary-text" id="browse-summary-text"></span>
     <button class="browse-change" id="browse-change" type="button" data-i18n="change">Change</button>
+  </div>
+  <div class="browse-tools" id="browse-tools" hidden>
+    <div class="search-box browse-find">
+      <input id="browse-input" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search in this list" data-i18n-aria="searchList" placeholder="Search in this list" data-i18n-ph="searchList"/>
+      <button class="clear-btn" id="browse-clear" type="button" aria-label="Clear search" data-i18n-aria="clearSearch"><svg class="ico ico-x" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <button class="browse-az" id="browse-az" type="button" aria-expanded="false" aria-controls="browse-letters" aria-label="Jump to a letter" data-i18n-aria="azJump">A–Z</button>
+    <div class="browse-letters" id="browse-letters" hidden></div>
   </div>
   <div class="browse-results" id="browse-results"></div>
 </div>
@@ -345,7 +353,7 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
   <div class="topbar">
     <button class="back-btn" type="button" data-back aria-label="Back" data-i18n-aria="back"><svg class="ico ico-back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
     <span class="topbar-title" id="play-title"></span>
-    <button class="topbar-btn" id="play-sound" type="button"></button>
+    <span class="topbar-two"><button class="topbar-btn" id="play-fx" type="button"></button><button class="topbar-btn" id="play-sound" type="button"></button></span>
   </div>
   <div class="pr-play" id="pr-play"></div>
 </div>
@@ -419,7 +427,7 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
 
   <div class="settings-section">
     <div class="settings-title" data-i18n="contact">Contact &amp; Feedback</div>
-    <a class="contact-link" id="contact-link" href="mailto:residentlobster@gmail.com?subject=WortTrek%20(v0.10.0)%20%E2%80%94%20Feedback%20%2F%20Missing%20word"><svg class="ico ico-mail" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span data-i18n="contact">Contact &amp; Feedback</span></a>
+    <a class="contact-link" id="contact-link" href="mailto:residentlobster@gmail.com?subject=WortTrek%20(v0.11.0)%20%E2%80%94%20Feedback%20%2F%20Missing%20word"><svg class="ico ico-mail" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span data-i18n="contact">Contact &amp; Feedback</span></a>
     <div class="settings-hint" data-i18n="contactHint">Word missing or wrong? Tell us.</div>
   </div>
 
@@ -429,7 +437,7 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
       <span class="logo about-logo" aria-hidden="true"><svg class="logo-mark" focusable="false" aria-hidden="true"><use href="#wt-mark"/></svg></span>
       <div class="about-text">
         WortTrek · 2026<br>
-        <span data-i18n="version">Version</span> <span id="app-version">0.10.0</span> · <span id="word-count">0</span> <span data-i18n="words">words</span> · <span data-i18n="offlineReady">Offline ready</span>
+        <span data-i18n="version">Version</span> <span id="app-version">0.11.0</span> · <span id="word-count">0</span> <span data-i18n="words">words</span> · <span data-i18n="offlineReady">Offline ready</span>
         <div class="about-updated" id="about-updated" hidden><span data-i18n="dataUpdated">Words updated</span> <span id="dataset-updated"></span></div>
       </div>
     </div>
@@ -455,7 +463,7 @@ html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;alig
       <div class="filter-row" id="filter-types"></div>
     </div>
     <div class="sheet-foot">
-      <button class="sheet-apply" id="filter-apply" type="button">Show words</button>
+      <button class="sheet-apply" id="filter-apply" type="button"></button>
     </div>
   </div>
 </div>
@@ -578,6 +586,8 @@ window.dictionaryProblems = []
       b.classList.add("picked")
       try { localStorage.removeItem("wt_pick_lang"); localStorage.setItem("wt_peek", "1") } catch (err) {}
       window.wtSetLang(b.dataset.lang)
+      var sub = document.getElementById("splash-sub")
+      if (sub) { sub.lang = b.dataset.lang; sub.textContent = window.wtT("tagline") }
       setTimeout(function () { askVoice(function () {
         box.dataset.done = "1"
         if (loaded) { hideSplash(); return }
@@ -690,8 +700,8 @@ window.dictionaryProblems = []
   load()
 })()
 </script>
-<script src="app.js?v=0.10.0"></script>
-<script src="install.js?v=0.10.0"></script>
+<script src="app.js?v=0.11.0"></script>
+<script src="install.js?v=0.11.0"></script>
 <script>
 // Offline support & automatic updates (PWA)
 if ("serviceWorker" in navigator) {

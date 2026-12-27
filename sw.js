@@ -1,6 +1,6 @@
-// WortTrek service worker — offline support & automatic updates (v0.10.0).
+// WortTrek service worker — offline support & automatic updates (v0.11.0).
 // Every release has its own cache, so files of two versions never mix.
-const VERSION = "0.10.0"
+const VERSION = "0.11.0"
 const CACHE = "worttrek-v" + VERSION
 
 const APP_FILES = [
@@ -25,7 +25,8 @@ const DATA_FILES = [
   "data/nomen.json",
   "data/adjektive.json",
   "data/andere.json",
-  "data/kategorien.json"
+  "data/kategorien.json",
+  "data/spiele.json"
 ]
 
 const APP_SHELL = ["index.html", ...APP_FILES]
@@ -55,7 +56,7 @@ self.addEventListener("install", event => {
       .then(() => caches.open(CACHE))
       .then(async cache => { const page = await cache.match("index.html"); if (page && page.redirected) await cache.put("index.html", plain(page)) })
       .then(() => copyOldData())
-      .then(() => cacheFile("data/kategorien.json").catch(() => {}))   // small; new in 0.9.3, so no older cache has it
+      .then(() => Promise.all(["data/kategorien.json", "data/spiele.json"].map(f => cacheFile(f).catch(() => {}))))   // small; an older cache may not have them
       .then(() => self.skipWaiting())
   )
 })

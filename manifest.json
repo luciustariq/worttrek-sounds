@@ -1,7 +1,7 @@
 {
-  "name": "WortTrek Myanmar German Dictionary",
+  "name": "WortTrek German–Myanmar Dictionary",
   "short_name": "WortTrek",
-  "description": "WortTrek Myanmar German Dictionary (မြန်မာ-ဂျာမန် အဘိဓာန်) that works offline.",
+  "description": "WortTrek German–Myanmar Dictionary (ဂျာမန်-မြန်မာ အဘိဓာန်) that works offline.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

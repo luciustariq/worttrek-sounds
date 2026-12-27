@@ -138,8 +138,11 @@
     var p = audio.play()
     if (p && p.then) p.then(function () { audio.dataset.ok = "1" }, function () {})
   }
+  var notBefore = 0
   function playBytes(buf, part, rate, my) {
     if (my !== token) return Promise.resolve(true)
+    var left = notBefore - Date.now()
+    if (left > 0) return new Promise(function (r) { setTimeout(r, left) }).then(function () { return playBytes(buf, part, rate, my) })
     if (url) URL.revokeObjectURL(url)
     url = URL.createObjectURL(new Blob([new Uint8Array(buf, part[0], part[1])], { type: "audio/mpeg" }))
     audio.src = url
@@ -148,8 +151,9 @@
     return audio.play().then(function () { audio.dataset.ok = "1"; return true })
   }
   // true = spoken here, false = use the phone's voice. Must be called straight from the tap.
-  function speak(word, rate, waitMs) {
+  function speak(word, rate, waitMs, delay) {
     var my = ++token
+    notBefore = Date.now() + (delay || 0)
     if (window.speechSynthesis) try { speechSynthesis.cancel() } catch (e) {}
     if (audio && !audio.paused) audio.pause()
     if (state === "none" || (!man && navigator.onLine === false)) return Promise.resolve(false)
