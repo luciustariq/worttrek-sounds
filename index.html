@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<title>WortTrek Myanmar German Dictionary</title>
+<meta name="description" content="WortTrek — Free offline German–Myanmar dictionary (မြန်မာ-ဂျာမန် အဘိဓာန်) with CEFR A1–C2 levels, verb conjugations, and example sentences."/>
+<meta property="og:title" content="WortTrek — German–Myanmar Offline Dictionary"/>
+<meta property="og:description" content="Free offline German–Myanmar dictionary (မြန်မာ-ဂျာမန် အဘိဓာန်) with CEFR A1–C2 levels, full verb forms, inflected lookup, and example sentences."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://mmde.netlify.app/"/>
+<meta property="og:image" content="https://mmde.netlify.app/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="WortTrek — German–Myanmar Offline Dictionary"/>
+<meta name="twitter:description" content="Free offline German–Myanmar dictionary (မြန်မာ-ဂျာမန် အဘိဓာန်) with CEFR A1–C2 levels, full verb forms, and example sentences."/>
+<meta name="twitter:image" content="https://mmde.netlify.app/og-image.png"/>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#f0f5fc" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="WortTrek"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"/>
+<meta name="robots" content="noindex"/>
+<meta name="wt-version" content="0.10.0"/>
+<meta name="wt-voice" content="voice/"/>
+<script>
+// Before first paint: style (Glass / Solid), colour mode, font size, first-visit flag, and pinch-zoom block.
+;(function () {
+  var d = document.documentElement, mode = "system", style = "", first = true
+  function mq(q) { return !!(window.matchMedia && matchMedia(q).matches) }
+  // Glass needs a reasonably new phone; older or weaker ones start with Solid. The person can always switch.
+  function glassReady() {
+    var n = navigator, ua = n.userAgent || "", m
+    try {
+      if (!window.CSS || !CSS.supports || !(CSS.supports("backdrop-filter", "blur(1px)") || CSS.supports("-webkit-backdrop-filter", "blur(1px)"))) return false
+      if (mq("(prefers-reduced-transparency: reduce)")) return false
+      if (n.deviceMemory && n.deviceMemory < 4) return false                       // less than about 3 GB
+      if ((m = /(?:iPhone|CPU) OS (\d+)_/.exec(ua)) && +m[1] < 16) return false    // iPhone 7 and older stop at iOS 15
+      if (/Macintosh/.test(ua) && n.maxTouchPoints > 1 && (m = /Version\/(\d+)/.exec(ua)) && +m[1] < 16) return false
+      if ((m = /Android (\d+)/.exec(ua)) && (+m[1] < 10 || (n.hardwareConcurrency || 8) <= 4)) return false
+    } catch (e) { return false }
+    return true
+  }
+  var auto = glassReady() ? "glass" : "solid"
+  try {
+    var L = localStorage, t = L.getItem("theme")
+    if (t === "warm" || t === "paper-night") t = "paper"
+    if (t && L.getItem("wt_theme_v") !== "2") {      // chosen before 0.9.7: keep the look exactly as it was
+      if (t === "glass") { t = "light"; L.setItem("wt_style", "glass") }
+      else if (t !== "paper") L.setItem("wt_style", "solid")
+      L.setItem("theme", t)
+    }
+    mode = t || "system"
+    style = L.getItem("wt_style") || ""
+    d.setAttribute("data-fontsize", L.getItem("wt_fontsize") || "medium")
+    first = L.getItem("wt_loaded") !== "1"
+    if (first && (L.getItem("wt_boxes_reset") || t || L.getItem("wt_history") || L.getItem("wt_favourites"))) first = false
+    if (first && !L.getItem("wt_lang")) L.setItem("wt_pick_lang", "1")
+    if (L.getItem("wt_pick_lang") === "1") first = true        // closed before choosing a language: ask again
+    L.setItem("wt_theme_v", "2")
+  } catch (e) {}
+  if (["system", "light", "dark", "paper"].indexOf(mode) < 0) mode = "system"
+  if (style !== "glass" && style !== "solid") style = auto
+  // data-tone = light | dark; data-theme = glass | light | dark | paper ("paper" is the Eye Care mode)
+  window.wtTheme = { auto: auto, apply: function (mode, style) {
+    var tone = mode === "system" ? (mq("(prefers-color-scheme: dark)") ? "dark" : "light") : mode === "dark" ? "dark" : "light"
+    d.setAttribute("data-tone", tone)
+    d.setAttribute("data-theme", mode === "paper" ? "paper" : style === "glass" ? "glass" : tone)
+  } }
+  window.wtTheme.apply(mode, style)
+  if (first) d.classList.add("wt-first-load")
+  var stop = function (e) { e.preventDefault() }
+  ;["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) { document.addEventListener(ev, stop, { passive: false }) })
+  document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault() }, { passive: false })
+})()
+</script>
+<style>
+/* Critical first-paint shell + splash styles (prevents blank screen before style.css loads) */
+:root{--bg:#f0f5fc;--text:#111c2d;--text-dim:#5c6e85;--accent:#2e6fb8;--accent-glow:rgba(46,111,184,0.16)}
+[data-theme="dark"]{color-scheme:dark;--bg:#121316;--text:#eceef2;--text-dim:#a6acb8;--accent:#8ab4f8;--accent-glow:rgba(138,180,248,0.16)}
+[data-theme="paper"]{--bg:#f4ead6;--text:#3a2e20;--text-dim:#6b5842;--accent:#7a4f28;--accent-glow:rgba(122,79,40,0.14)}
+[data-theme="glass"]{--bg:#dfe8ff;--text:#07142b;--text-dim:#26374f;--accent:#2434a8;--accent-glow:rgba(36,52,168,0.14)}
+[data-theme="glass"][data-tone="dark"]{color-scheme:dark;--bg:#0b1120;--text:#f4f7ff;--text-dim:#bac6df;--accent:#9cc3ff;--accent-glow:rgba(156,195,255,0.18)}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;-webkit-font-smoothing:antialiased}
+.splash{display:none}
+html.wt-first-load .splash{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:var(--bg);color:var(--text);overflow:hidden}
+.splash-inner{position:relative;width:100%;max-width:310px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.splash-logo{display:block;width:104px;height:104px;border-radius:26px}
+.splash-name{font-size:40px;font-weight:700;font-family:serif}
+.splash-sub{font-size:15px;color:var(--text-dim)}
+.splash-stage{position:relative;width:100%;height:236px;margin-top:26px}
+.splash-load,.splash-error,.splash-lang{position:absolute;inset:0 0 auto 0}
+.splash [hidden]{display:none}
+.splash-bar{width:100%;height:6px;border-radius:3px;background:var(--accent-glow);overflow:hidden}
+.splash-fill{width:100%;height:100%;border-radius:3px;background:var(--accent);transform:scaleX(0);transform-origin:left center;transition:transform 240ms ease-out}
+</style>
+<link rel="stylesheet" href="style.css?v=0.10.0"/>
+<script src="i18n.js?v=0.10.0"></script>
+<script src="voice.js?v=0.10.0"></script>
+</head>
+<body>
+<!-- The WortTrek mark in one colour (Solid, Eye Care). Glass uses the original glass drawing, see --logo-glass in style.css -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="wt-mark" viewBox="0 0 150 94">
+<path fill="currentColor" d="M1.2 2.4 2.4 1h22.4l1.8 1.4L40.3 62 61 2.4 62.6 1H72v33.6L54.6 88H25.4z"/>
+<path fill="currentColor" fill-rule="evenodd" d="M75.4 1h9.4l1.800 1.400 14.500 46.200-.5 1.700L87 62.400l-1.800-.6-9.800-27.500zM88.400 30l-2.4 6.9-7.3.1 5.8 4.4-2.2 7 6.1-4.2 6.1 4.2-2.2-7 5.8-4.4-7.3-.1z"/>
+<path fill="currentColor" fill-rule="evenodd" d="M62 88c18-14.500 38.500-26.500 45.500-38.500 7.800-13.300-3.300-20-2.600-30C105.700 8 128 3.600 146 1l1.300 3.200C132 9 124.700 13 124.700 20c0 9 21.600 15.500 21.600 33 0 13-7.300 24-14.500 35zm42.300-13.600-7.600 9.800h8.200l6.900-9.800zm13.600-12.600-6 8.400h7.400l5-8.400zm5.300-13.700c.5 3-.2 6-1.700 9h6.300c1.200-3 1.500-6 .9-9zm-6.300-11.300 4 6.800h5.300l-4.300-6.800zm-6-10.600c.4 2.300 1.600 4.500 3 6.500h4.500c-1.500-2-2.600-4.200-3-6.500z"/>
+<rect fill="currentColor" x="3" y="90" width="141" height="3.400" rx="1.700"/></symbol></svg>
+
+<!-- First visit: loading screen, then the language choice (see html.wt-first-load) -->
+<div id="splash" class="splash">
+  <div class="splash-sky" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+    <span class="bub b1" lang="de">Hallo</span><span class="bub b2" lang="my">မင်္ဂလာပါ</span><span class="bub b3" lang="de"><b class="article-der">der</b> <b class="article-die">die</b> <b class="article-das">das</b></span><span class="bub b4" lang="my">ကျေးဇူးတင်ပါတယ်</span><span class="bub b5" lang="de">Danke</span><span class="bub b6" lang="de">ä ö ü ß</span>
+  </div>
+  <div class="splash-inner">
+    <div class="splash-badge"><span class="logo splash-logo" aria-hidden="true"><svg class="logo-mark" focusable="false" aria-hidden="true"><use href="#wt-mark"/></svg></span></div>
+    <div class="splash-name">WortTrek</div>
+    <div class="splash-sub" lang="my">မြန်မာ-ဂျာမန် အဘိဓာန်</div>
+    <div class="splash-stage">
+      <div class="splash-load" id="splash-load" role="status" aria-live="polite">
+        <div class="splash-bar" id="splash-bar" role="progressbar" aria-label="Loading dictionary" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="splash-fill" id="splash-fill"></div></div>
+        <div class="splash-label"><span id="splash-text">Loading… · <span lang="my">ဖွင့်နေသည်…</span></span> <span class="splash-pct" id="splash-pct">0%</span></div>
+      </div>
+      <div class="splash-error" id="splash-error" hidden>
+        <div class="splash-err-title">Couldn’t load the dictionary</div>
+        <div class="splash-err-text">Please check your internet connection and try again.<br><span lang="my">အင်တာနက် ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်မံကြိုးစားပါ။</span></div>
+        <button class="splash-retry" id="splash-retry" type="button">Try again · <span lang="my">ထပ်စမ်းမည်</span></button>
+      </div>
+      <div class="splash-lang" id="splash-lang" role="group" aria-labelledby="splash-lang-title" hidden>
+        <div class="splash-lang-title" id="splash-lang-title"><span lang="my">ဘာသာစကား ရွေးပါ</span><small>Choose your language · Sprache wählen</small></div>
+        <button type="button" class="splash-pick" data-lang="my" lang="my">မြန်မာ</button>
+        <button type="button" class="splash-pick" data-lang="en" lang="en">English</button>
+        <button type="button" class="splash-pick" data-lang="de" lang="de">Deutsch</button>
+      </div>
+      <div class="splash-lang" id="splash-voice" role="group" aria-labelledby="splash-voice-title" hidden>
+        <div class="splash-lang-title" id="splash-voice-title"><span data-i18n="voiceAsk"></span><small data-i18n="voiceAskSub"></small></div>
+        <button type="button" class="splash-pick" data-voice="a"><span data-i18n="voiceA"></span> <small id="splash-voice-a"></small></button>
+        <button type="button" class="splash-pick" data-voice="all"><span data-i18n="voiceAll"></span> <small id="splash-voice-all"></small></button>
+        <button type="button" class="splash-pick" data-voice=""><span data-i18n="voiceLater"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+
+  <div class="bg-circle bg-c1"></div>
+  <div class="bg-circle bg-c2"></div>
+  <div class="bg-pattern"></div>
+
+  <div class="home-inner" id="home-inner">
+
+    <div class="home-brand" id="home-brand">
+      <span class="logo home-logo" aria-hidden="true"><svg class="logo-mark" focusable="false" aria-hidden="true"><use href="#wt-mark"/></svg></span>
+      <span class="home-wordtrek">WortTrek</span>
+      <span class="home-tagline">Deutsch — Myanmar Dictionary</span>
+      <span class="home-myanmar">မြန်မာ-ဂျာမန် အဘိဓာန်</span>
+    </div>
+
+    <!-- Floating chrome in search mode: compact bar + search box + filter row -->
+    <div class="search-chrome" id="search-chrome">
+
+    <!-- Slim brand bar: replaces the big brand while searching (see #page-home.search-focused in style.css) -->
+    <div class="compact-bar" id="compact-bar" aria-hidden="true">
+      <span class="logo compact-logo" aria-hidden="true"><svg class="logo-mark" focusable="false" aria-hidden="true"><use href="#wt-mark"/></svg></span>
+      <span class="compact-title">WortTrek</span>
+    </div>
+
+    <!-- Search box with clear button -->
+    <div class="search-box" id="search-box">
+      <input id="search-input" type="search" enterkeyhint="search" aria-label="Search German, Burmese or English" data-i18n-aria="searchAria" placeholder="Search German / Burmese / English" data-i18n-ph="searchPh" autocomplete="off"/>
+      <button class="clear-btn" id="clear-btn" type="button" aria-label="Clear search" data-i18n-aria="clearSearch"><svg class="ico ico-x" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+
+    <!-- German special character quick-key strip -->
+    <div class="umlaut-strip" id="umlaut-strip" role="group" aria-label="German special characters" data-i18n-aria="umlauts">
+      <button type="button" class="umlaut-key" data-char="ä" aria-label="Insert ä">ä</button>
+      <button type="button" class="umlaut-key" data-char="ö" aria-label="Insert ö">ö</button>
+      <button type="button" class="umlaut-key" data-char="ü" aria-label="Insert ü">ü</button>
+      <button type="button" class="umlaut-key" data-char="ß" aria-label="Insert ß">ß</button>
+    </div>
+
+    <!-- Filters (search mode only): button + active-filter chips; the picker itself is the bottom sheet below -->
+    <div class="wt-filters" id="wt-filters">
+      <button class="filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-sheet">
+        <svg class="ico ico-filter" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
+        <span data-i18n="filters">Filters</span> <span class="filter-badge" id="filter-badge" hidden>0</span>
+      </button>
+      <button class="filter-toggle cat-open" id="categories-btn" type="button">
+        <svg class="ico ico-grid" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        <span data-i18n="categories">Categories</span>
+      </button>
+      <div class="active-filters" id="active-filters"></div>
+      <span class="result-count" id="result-count" aria-live="polite"></span>
+    </div>
+
+    </div><!-- /search-chrome -->
+
+    <!-- Home actions (home only): browse every word with filters, or a random word -->
+    <div class="home-actions" id="home-actions">
+      <button class="home-act-btn seeall-btn" id="browse-btn" type="button">
+        <svg class="ico ico-book" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h6"/></svg>
+        <span data-i18n="seeAllWords">See all words</span>
+      </button>
+      <button class="home-act-btn random-btn" id="random-btn" type="button"><svg class="ico ico-shuffle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg><span data-i18n="random">Random</span></button>
+    </div>
+
+    <!-- Word of the Day -->
+    <div class="wotd-card" id="wotd-card"></div>
+
+    <!-- Practice, and Saved as a collapsible box (at most 5 words; "See all" opens the full list page) -->
+    <div class="hf-stack" id="hf-stack">
+      <section class="hf-box pr-home" id="hf-practice">
+        <button class="hf-toggle" id="practice-btn" type="button">
+          <span class="hf-icon" aria-hidden="true"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="pr-home-txt"><span data-i18n="practice">Practice</span><small id="practice-sub"></small></span>
+          <span class="pr-dots" id="practice-dots" aria-hidden="true"></span>
+          <svg class="pr-go ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </section>
+      <section class="hf-box" id="hf-saved" data-box="saved">
+        <div class="hf-head">
+          <button class="hf-toggle" id="hf-saved-toggle" type="button" aria-expanded="false" aria-controls="hf-saved-body">
+            <span class="hf-icon" aria-hidden="true"><svg class="ico ico-heart" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+            <span class="hf-title" data-i18n="saved">Saved</span>
+            <span class="hf-count" id="hf-saved-count"></span>
+            <svg class="hf-chev ico ico-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <a class="hf-seeall" id="hf-saved-seeall" href="#/saved" data-i18n="seeAll">See all</a>
+        </div>
+        <div class="hf-body" id="hf-saved-body" hidden>
+          <div class="hf-content" id="hf-saved-content"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- One category to discover: changes every 3 visits (see app.js) -->
+    <section class="hf-box home-cat" id="home-cat" hidden>
+      <div class="hf-head">
+        <button class="hf-toggle" id="home-cat-btn" type="button">
+          <span class="hf-icon" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg></span>
+          <span class="home-cat-names"><span class="home-cat-de" id="home-cat-de" lang="de"></span><span class="home-cat-my" id="home-cat-my" lang="my"></span></span>
+        </button>
+        <a class="hf-seeall" id="home-cat-all" href="#/categories" data-i18n="seeAll" data-i18n-aria="allCategories">See all</a>
+      </div>
+    </section>
+
+    <div id="search-results" class="home-results"></div>
+
+
+
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="page" id="page-detail">
+  <div class="topbar">
+    <button id="back-btn" class="back-btn" type="button" aria-label="Back" data-i18n-aria="back"><svg class="ico ico-back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+    <span class="topbar-title" id="topbar-title"></span>
+    <button id="detail-settings-btn" class="topbar-btn" type="button" aria-label="Settings" data-i18n-aria="settings" aria-controls="settings-panel"><svg class="ico ico-settings" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+  <div class="detail-card" id="detail-card"></div>
+</div>
+
+<!-- RECENT / SAVED (full lists) -->
+<div class="page subpage list-page" id="page-recent">
+  <div class="topbar">
+    <button class="back-btn" type="button" data-back aria-label="Back" data-i18n-aria="back"><svg class="ico ico-back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+    <span class="topbar-title" data-i18n="recent">Recent</span>
+    <button class="list-clear" type="button" data-clear="recent" data-i18n="clear">Clear</button>
+  </div>
+  <div class="list-note" id="recent-note"></div>
+  <div class="list-body" id="list-recent"></div>
+</div>
+<div class="page subpage list-page" id="page-saved">
+  <div class="topbar">
+    <button class="back-btn" type="button" data-back aria-label="Back" data-i18n-aria="back"><svg class="ico ico-back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+    <span class="topbar-title" data-i18n="saved">Saved</span>
+    <button class="list-clear" type="button" data-clear="saved" data-i18n="clear">Clear</button>
+  </div>
+  <div class="list-note" id="saved-note"></div>
+  <div class="list-body" id="list-saved"></div>
+</div>
+
+<!-- BROWSE (See all words): pick level + type, then Show -->
+<div class="page subpage" id="page-browse">
+  <div class="topbar">
+    <button class="back-btn" type="button" data-back aria-label="Back" data-i18n-aria="back"><svg class="ico ico-back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+    <span class="topbar-title" data-i18n="allWords">All words</span>
+    <span class="topbar-spacer" aria-hidden="true"></span>
+  </div>
+  <div class="browse-pick" id="browse-pick">
+    <div class="browse-card">
+      <div class="filter-label" id="browse-level-label" data-i18n="level">Level</div>
+      <div class="filter-row" id="browse-levels" role="group" aria-labelledby="browse-level-label"></div>
+      <div class="filter-label" id="browse-type-label" data-i18n="wordType">Word type</div>
+      <div class="filter-row" id="browse-types" role="group" aria-labelledby="browse-type-label"></div>
+    </div>
+    <div class="browse-foot">
+      <button class="sheet-apply" id="browse-show" type="button">Show words</button>
+    </div>
+  </div>
+  <div class="browse-summary" id="browse-summary" hidden>
+    <span class="browse-summary-text" id="browse-summary-text"></span>
+    <button class="browse-change" id="browse-change" type="button" data-i18n="change">Change</button>
+  </div>
+  <div class="browse-results" id="browse-results"></div>
+</div>
+
+<!-- CATEGORIES: list of collections, and the word list of one collection -->
+<div class="page subpage" id="page-categories">
+  <div class="topbar">
+    <button class="back-btn" type="button" data-back aria-label="Back" data-i18n-aria="back"><svg class="ico ico-back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+    <span class="topbar-title" data-i18n="categories">Categories</span>
+    <span class="topbar-spacer" aria-hidden="true"></span>
+  </div>
+  <div class="cat-list" id="cat-list"></div>
+</div>
+<div class="page subpage list-page" id="page-category">
+  <div class="topbar">
+    <button class="back-btn" type="button" data-back aria-label="Back" data-i18n-aria="back"><svg class="ico ico-back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+    <span class="topbar-title" id="cat-title" lang="de"></span>
+    <span class="topbar-spacer" aria-hidden="true"></span>
+  </div>
+  <div class="cat-levels" id="cat-levels" role="group" data-i18n-aria="level"></div>
+  <div class="list-note" id="cat-note"></div>
+  <div class="list-body" id="cat-words"></div>
+</div>
+
+<!-- PRACTICE: start page, and one round of a game (filled by practice.js) -->
+<div class="page subpage" id="page-practice">
+  <div class="topbar">
+    <button class="back-btn" type="button" data-back aria-label="Back" data-i18n-aria="back"><svg class="ico ico-back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+    <span class="topbar-title" data-i18n="practice">Practice</span>
+    <span class="topbar-spacer" aria-hidden="true"></span>
+  </div>
+  <div class="pr-hub" id="pr-hub"></div>
+</div>
+<div class="page subpage" id="page-play">
+  <div class="topbar">
+    <button class="back-btn" type="button" data-back aria-label="Back" data-i18n-aria="back"><svg class="ico ico-back" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+    <span class="topbar-title" id="play-title"></span>
+    <button class="topbar-btn" id="play-sound" type="button"></button>
+  </div>
+  <div class="pr-play" id="pr-play"></div>
+</div>
+
+<!-- SETTINGS BUTTON -->
+<button id="settings-btn" class="settings-btn" type="button" aria-label="Settings" data-i18n-aria="settings" aria-controls="settings-panel"><svg class="ico ico-settings" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+
+<!-- SETTINGS PANEL -->
+<div id="settings-panel" class="settings-panel" role="dialog" aria-modal="true" aria-label="Settings" data-i18n-aria="settings" aria-hidden="true">
+  <div class="settings-head">
+    <div class="settings-header" data-i18n="settings">Settings</div>
+    <button class="sheet-x" id="settings-x" type="button" aria-label="Close settings" data-i18n-aria="closeSettings"><svg class="ico ico-x" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title" id="lang-title" data-i18n="language">Language</div>
+    <div class="seg" role="radiogroup" aria-labelledby="lang-title">
+      <button type="button" class="seg-btn lang-btn" role="radio" aria-checked="false" data-lang="my" lang="my">မြန်မာ</button>
+      <button type="button" class="seg-btn lang-btn" role="radio" aria-checked="false" data-lang="en" lang="en">English</button>
+      <button type="button" class="seg-btn lang-btn" role="radio" aria-checked="false" data-lang="de" lang="de">Deutsch</button>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title" id="theme-title" data-i18n="theme">Theme</div>
+    <div class="seg seg-2" id="style-seg" role="radiogroup" aria-label="Style" data-i18n-aria="style">
+      <button type="button" class="seg-btn style-btn" role="radio" aria-checked="false" data-style="glass" data-i18n="glass">Glass</button>
+      <button type="button" class="seg-btn style-btn" role="radio" aria-checked="false" data-style="solid" data-i18n="solid">Solid</button>
+    </div>
+    <div class="theme-list" role="radiogroup" aria-labelledby="theme-title">
+      <button type="button" class="theme-option" role="radio" aria-checked="false" data-pick="system"><svg class="ico theme-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span data-i18n="system">System</span></button>
+      <button type="button" class="theme-option" role="radio" aria-checked="false" data-pick="light"><svg class="ico theme-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.930 4.930 1.410 1.410"/><path d="m17.660 17.660 1.410 1.410"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.340 17.660-1.410 1.410"/><path d="m19.070 4.930-1.410 1.410"/></svg><span data-i18n="light">Light</span></button>
+      <button type="button" class="theme-option" role="radio" aria-checked="false" data-pick="dark"><svg class="ico theme-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span data-i18n="dark">Dark</span></button>
+      <button type="button" class="theme-option" role="radio" aria-checked="false" data-pick="paper"><svg class="ico theme-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.750 10.750 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.750 10.750 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="reading">Eye Care</span><small class="theme-sub" data-i18n="readingSub">warm like paper</small></button>
+    </div>
+    <div class="settings-hint" id="style-note" data-i18n="readingNote" hidden></div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title" data-i18n="fontSize">Font Size</div>
+    <div class="font-size-options">
+      <button class="font-size-btn" type="button" data-size="small" aria-label="Small text" data-i18n-aria="fsSmall">A</button>
+      <button class="font-size-btn active" type="button" data-size="medium" aria-label="Medium text" data-i18n-aria="fsMedium">A</button>
+      <button class="font-size-btn" type="button" data-size="large" aria-label="Large text" data-i18n-aria="fsLarge">A</button>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title" id="rate-title" data-i18n="speechRate">Speech rate</div>
+    <div class="seg" role="radiogroup" aria-labelledby="rate-title">
+      <button type="button" class="seg-btn rate-btn" role="radio" aria-checked="false" data-rate="0.6" data-i18n="slow">Slow</button>
+      <button type="button" class="seg-btn rate-btn" role="radio" aria-checked="false" data-rate="0.9" data-i18n="normal">Normal</button>
+      <button type="button" class="seg-btn rate-btn" role="radio" aria-checked="false" data-rate="1.1" data-i18n="fast">Fast</button>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title" data-i18n="voiceTitle">Natural voice</div>
+    <div class="voice-box" id="voice-box"></div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title" data-i18n="backup">Backup &amp; Restore</div>
+    <div class="backup-actions">
+      <button type="button" class="settings-action-btn" id="backup-export-btn"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span data-i18n="export">Export</span></button>
+      <button type="button" class="settings-action-btn" id="backup-import-btn"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg><span data-i18n="import">Import</span></button>
+    </div>
+    <input type="file" id="backup-import-input" accept=".json,application/json" hidden/>
+    <div class="settings-hint" data-i18n="backupHint">Save or restore your Saved &amp; Recent words as a file.</div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title" data-i18n="contact">Contact &amp; Feedback</div>
+    <a class="contact-link" id="contact-link" href="mailto:residentlobster@gmail.com?subject=WortTrek%20(v0.10.0)%20%E2%80%94%20Feedback%20%2F%20Missing%20word"><svg class="ico ico-mail" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span data-i18n="contact">Contact &amp; Feedback</span></a>
+    <div class="settings-hint" data-i18n="contactHint">Word missing or wrong? Tell us.</div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title" data-i18n="about">About &amp; Updates</div>
+    <div class="about-row">
+      <span class="logo about-logo" aria-hidden="true"><svg class="logo-mark" focusable="false" aria-hidden="true"><use href="#wt-mark"/></svg></span>
+      <div class="about-text">
+        WortTrek · 2026<br>
+        <span data-i18n="version">Version</span> <span id="app-version">0.10.0</span> · <span id="word-count">0</span> <span data-i18n="words">words</span> · <span data-i18n="offlineReady">Offline ready</span>
+        <div class="about-updated" id="about-updated" hidden><span data-i18n="dataUpdated">Words updated</span> <span id="dataset-updated"></span></div>
+      </div>
+    </div>
+    <button type="button" class="settings-action-btn update-check-btn" id="check-update-btn"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span data-i18n="checkUpdates">Check for updates</span></button>
+    <div class="update-status" id="update-status" role="status" aria-live="polite"></div>
+    <div class="credits-line" id="credits-line" data-i18n="credits">Created &amp; word data by Aung Myo Thant</div>
+  </div>
+</div>
+
+<!-- FILTER SHEET (bottom sheet) -->
+<div id="filter-sheet" class="filter-sheet" aria-hidden="true">
+  <div class="filter-sheet-card" id="filter-sheet-card" role="dialog" aria-label="Filters" data-i18n-aria="filters">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="sheet-title" data-i18n="filters">Filters</div>
+      <button class="filter-clear" id="filter-clear" type="button" hidden data-i18n="clear">Clear</button>
+      <button class="sheet-x" id="filter-close" type="button" aria-label="Close without applying" data-i18n-aria="closeNoApply"><svg class="ico ico-x" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="filter-label" data-i18n="level">Level</div>
+      <div class="filter-row" id="filter-levels"></div>
+      <div class="filter-label" data-i18n="wordType">Type</div>
+      <div class="filter-row" id="filter-types"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="sheet-apply" id="filter-apply" type="button">Show words</button>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT A MISTAKE -->
+<div id="report-sheet" class="report-sheet">
+  <div class="report-card" role="dialog" aria-modal="true" aria-label="Report a mistake" data-i18n-aria="reportMistake">
+    <button class="report-x" id="report-x" type="button" aria-label="Close" data-i18n-aria="close"><svg class="ico ico-x" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <div class="report-title" data-i18n="reportMistake">Report a mistake</div>
+    <div class="report-word" id="report-word"></div>
+    <div class="report-chips" id="report-chips">
+      <button type="button" class="report-chip" data-issue="Meaning" data-i18n="rMeaning">Meaning</button>
+      <button type="button" class="report-chip" data-issue="Example sentence" data-i18n="rExample">Example</button>
+      <button type="button" class="report-chip" data-issue="Spelling / forms" data-i18n="rSpelling">Spelling / forms</button>
+      <button type="button" class="report-chip" data-issue="Level / type" data-i18n="rLevel">Level / type</button>
+      <button type="button" class="report-chip" data-issue="Other" data-i18n="other">Other</button>
+    </div>
+    <textarea id="report-msg" rows="4" maxlength="600" placeholder="What is wrong? What should it be? (optional if you chose a topic)"></textarea>
+    <button class="report-send" id="report-send" type="button" data-i18n="sendEmail">Send by email</button>
+    <div class="report-hint" data-i18n="reportHint">Opens your email app with the report filled in.</div>
+    <div class="report-status" id="report-status" role="status"></div>
+  </div>
+</div>
+
+<!-- Reports go out by email (mailto:), so they also work inside the Android app. No Netlify form any more. -->
+
+<div id="data-banner" class="data-banner" role="alert" hidden></div>
+
+<div id="overlay" class="overlay"></div>
+
+<!-- Short messages (e.g. "No German voice on this device") -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>window.wtApplyLang && wtApplyLang()</script>
+<script>
+// ===== LOAD DICTIONARY FROM JSON FILES =====
+// Data comes from data/*.json (verben, nomen, adjektive, andere). Each file is a JSON array of entries.
+// Tolerant on purpose: a file may also be { "entries" | "words" | "data": [...] }; one missing or broken
+// file does not stop the others; an empty data/ folder gives a clear message instead of a dead screen.
+
+window.dictionary = []
+window.dictionaryProblems = []
+
+// 0.7.5: on the first visit the loading screen shows real progress (bytes received from the 4 files, plus the
+// offline cache being filled). If the files cannot be reached at all (offline on the first visit), the loading
+// screen shows a message and a "Try again" button, and the app starts only after a successful retry.
+;(function () {
+  var files = ["verben", "nomen", "adjektive", "andere"]
+  var root = document.documentElement
+  var firstLoad = root.classList.contains("wt-first-load")
+  var splash = document.getElementById("splash")
+  var fill = document.getElementById("splash-fill")
+  var bar = document.getElementById("splash-bar")
+  var pctEl = document.getElementById("splash-pct")
+  var startedAt = Date.now()
+  var MIN_SHOW = 1500           // ms: long enough for the opening animation to finish
+  var fileFrac = files.map(function () { return 0 })
+  var swFrac = 0
+  var shown = 0
+
+  function setProgress() {
+    if (!firstLoad) return
+    var p = (fileFrac.reduce(function (a, b) { return a + b }, 0) / files.length) * 0.85 + swFrac * 0.15
+    shown = Math.max(shown, Math.min(1, p))
+    var pct = Math.round(shown * 100)
+    if (fill) fill.style.transform = "scaleX(" + shown.toFixed(3) + ")"
+    if (bar) bar.setAttribute("aria-valuenow", String(pct))
+    if (pctEl) pctEl.textContent = pct + "%"
+  }
+  function hideSplash() {
+    if (!splash || !firstLoad) { root.classList.remove("wt-first-load"); return }
+    var peek = false
+    try { peek = localStorage.getItem("wt_peek") === "1" } catch (e) {}
+    if (peek) root.classList.add("wt-peek")           // app.js shows Settings once, install.js waits for it
+    splash.classList.add("splash-out")
+    root.classList.add("wt-enter")                    // the home screen rises in while the splash fades
+    setTimeout(function () {
+      root.classList.remove("wt-first-load")
+      if (splash.parentNode) splash.parentNode.removeChild(splash)
+      setTimeout(function () { root.classList.remove("wt-enter"); if (peek) document.dispatchEvent(new Event("wt-peek")) }, 700)
+    }, 380)
+  }
+  // First visit: the person picks the app language (Settings can change it later). The question comes right after
+  // the opening animation, while the words are still loading; if they are not ready yet, the progress bar returns.
+  var loaded = false, asked = false
+  function finish() { loaded = true; if (!asked) askLanguage(); else if (document.getElementById("splash-lang").dataset.done) hideSplash() }
+  // After the language: offer the natural voice, but only when the sounds can really be reached
+  var voiceInfo = null
+  if (firstLoad && window.wtVoice) window.wtVoice.info().then(function (s) { voiceInfo = s }, function () {})
+  function askVoice(then) {
+    var box = document.getElementById("splash-voice")
+    if (!box || !voiceInfo || !voiceInfo.sizeAll) { then(); return }
+    document.getElementById("splash-voice-a").textContent = window.wtVoice.mb(voiceInfo.sizeA) + " MB"
+    document.getElementById("splash-voice-all").textContent = window.wtVoice.mb(voiceInfo.sizeAll) + " MB"
+    document.getElementById("splash-lang").hidden = true
+    box.hidden = false
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".splash-pick")
+      if (!b || box.dataset.done) return
+      box.dataset.done = "1"
+      b.classList.add("picked")
+      if (b.dataset.voice) window.wtVoice.start(b.dataset.voice)
+      setTimeout(function () { box.hidden = true; then() }, 260)
+    })
+  }
+  function askLanguage() {
+    if (asked) return
+    asked = true
+    var need = false
+    try { need = localStorage.getItem("wt_pick_lang") === "1" } catch (e) {}
+    var box = document.getElementById("splash-lang")
+    if (!need || !box || !window.wtSetLang) { if (box) box.dataset.done = "1"; if (loaded) hideSplash(); return }
+    splash.classList.add("choosing")
+    box.hidden = false
+    document.getElementById("splash-load").setAttribute("aria-hidden", "true")
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".splash-pick")
+      if (!b || box.dataset.picked) return
+      box.dataset.picked = "1"
+      b.classList.add("picked")
+      try { localStorage.removeItem("wt_pick_lang"); localStorage.setItem("wt_peek", "1") } catch (err) {}
+      window.wtSetLang(b.dataset.lang)
+      setTimeout(function () { askVoice(function () {
+        box.dataset.done = "1"
+        if (loaded) { hideSplash(); return }
+        box.hidden = true
+        splash.classList.remove("choosing")
+        document.getElementById("splash-load").removeAttribute("aria-hidden")
+      }) }, 260)
+    })
+  }
+  function showSplashError() {
+    var load = document.getElementById("splash-load"), err = document.getElementById("splash-error")
+    var pick = document.getElementById("splash-lang")
+    asked = true                                      // no language question on top of the message
+    if (pick) pick.hidden = true
+    if (splash) splash.classList.remove("choosing")
+    if (load) load.hidden = true
+    if (err) err.hidden = false
+    var btn = document.getElementById("splash-retry")
+    if (btn) { btn.onclick = function () { btn.disabled = true; location.reload() } }
+  }
+  // Offline cache filled? (the service worker stores the data files when it installs)
+  function waitForOfflineCache() {
+    if (!("caches" in window)) { swFrac = 1; setProgress(); return Promise.resolve() }
+    var deadline = Date.now() + 4000
+    function check() {
+      return caches.keys().then(function (keys) {
+        var k = keys.filter(function (n) { return n.indexOf("worttrek-") === 0 })[0]
+        if (!k) return false
+        return caches.open(k).then(function (c) {
+          return Promise.all(files.map(function (n) { return c.match("data/" + n + ".json") }))
+            .then(function (m) { return m.every(Boolean) })
+        })
+      }).catch(function () { return false }).then(function (done) {
+        if (done || Date.now() > deadline) { swFrac = 1; setProgress(); return }
+        swFrac = Math.min(0.8, swFrac + 0.1); setProgress()
+        return new Promise(function (r) { setTimeout(r, 150) }).then(check)
+      })
+    }
+    return check()
+  }
+
+  function asList(json) {
+    if (Array.isArray(json)) return json
+    if (json && typeof json === "object") {
+      var keys = ["entries", "words", "data", "items"]
+      for (var i = 0; i < keys.length; i++) if (Array.isArray(json[keys[i]])) return json[keys[i]]
+    }
+    throw new Error("not a list")
+  }
+  // Reads the body in chunks so the progress bar follows the bytes actually received
+  function readText(r, i) {
+    if (!firstLoad || !r.body || !r.body.getReader) return r.text().then(function (t) { fileFrac[i] = 1; return t })
+    var total = Number(r.headers.get("content-length")) || 0
+    var reader = r.body.getReader(), chunks = [], got = 0
+    function pump() {
+      return reader.read().then(function (res) {
+        if (res.done) {
+          fileFrac[i] = 1; setProgress()
+          var all = new Uint8Array(got), off = 0
+          chunks.forEach(function (c) { all.set(c, off); off += c.length })
+          return new TextDecoder("utf-8").decode(all)
+        }
+        chunks.push(res.value); got += res.value.length
+        if (total > 0) fileFrac[i] = Math.min(0.97, got / total)
+        setProgress()
+        return pump()
+      })
+    }
+    return pump()
+  }
+
+  function load() {
+    window.dictionaryProblems = []
+    var unreachable = 0, reached = 0, newestLm = 0
+    Promise.all(files.map(function (name, i) {
+      return fetch("data/" + name + ".json")
+        .then(function (r) {
+          reached++
+          if (!r.ok) throw new Error("HTTP " + r.status)
+          var lm = r.headers && r.headers.get("last-modified")
+          if (lm) { var ts = Date.parse(lm); if (!isNaN(ts) && ts > newestLm) newestLm = ts }
+          return readText(r, i)
+        }, function (err) { unreachable++; throw err })
+        .then(function (t) { return asList(JSON.parse(t.replace(/^\uFEFF/, ""))) })
+        .catch(function (err) { fileFrac[i] = 1; setProgress(); window.dictionaryProblems.push(name + ".json: " + err.message); return [] })
+    })).then(function (lists) {
+      // First visit and not one file could be reached (offline, server down): offer a retry instead of an empty app
+      if (firstLoad && unreachable === files.length && reached === 0) { showSplashError(); return }
+      window.dictionary = [].concat.apply([], lists)
+      if (newestLm > 0) {
+        window.dictionaryUpdatedAt = newestLm
+        try { localStorage.setItem("wt_data_updated", String(newestLm)) } catch (e) {}
+      } else {
+        try { var savedLm = Number(localStorage.getItem("wt_data_updated")); if (savedLm > 0) window.dictionaryUpdatedAt = savedLm } catch (e) {}
+      }
+      window.dictionaryReady = true
+      // Dispatch event so app.js knows data is ready
+      document.dispatchEvent(new Event("dictionary-ready"))
+      if (!firstLoad) { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); return }
+      var loadedWords = window.dictionary.length > 0
+      ;(loadedWords ? waitForOfflineCache() : Promise.resolve()).then(function () {
+        if (loadedWords) { try { localStorage.setItem("wt_loaded", "1") } catch (e) {} }
+        var wait = Math.max(0, MIN_SHOW - (Date.now() - startedAt))
+        fileFrac = [1, 1, 1, 1]; swFrac = 1; setProgress()
+        setTimeout(finish, wait + 260)
+      })
+    })
+  }
+  if (firstLoad) setTimeout(askLanguage, MIN_SHOW)
+  load()
+})()
+</script>
+<script src="app.js?v=0.10.0"></script>
+<script src="install.js?v=0.10.0"></script>
+<script>
+// Offline support & automatic updates (PWA)
+if ("serviceWorker" in navigator) {
+  var hadController = !!navigator.serviceWorker.controller
+  var swRefreshing = false
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!hadController || swRefreshing) return
+    swRefreshing = true
+    location.reload()
+  })
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+      .then(function (reg) {
+        window.wtSwReg = reg
+        // 0.9.1: ask the service worker to store the word files, so the first visit is enough for offline use
+        navigator.serviceWorker.ready.then(function (r) { if (r.active) r.active.postMessage({ type: "CACHE_DATA" }) })
+        reg.update().catch(function () {})
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") reg.update().catch(function () {})
+        })
+      })
+      .catch(function (err) { console.warn("Service worker failed:", err) })
+  })
+}
+</script>
+</body>
+</html>
